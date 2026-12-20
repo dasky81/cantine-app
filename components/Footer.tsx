@@ -12,13 +12,11 @@ export default function Footer() {
             <span className="text-[#C9A84C] text-xs">by viaggi.app</span>
           </div>
           <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1">
-            <Link href="https://agriturismi.app" className="hover:text-white transition-colors">agriturismi.app</Link>
+            <Link href="https://viaggi.app" className="hover:text-white transition-colors">viaggi.app</Link>
             <span className="text-white/30">·</span>
-            <Link href="https://crociera.app" className="hover:text-white transition-colors">crociera.app</Link>
+            <Link href="https://bnb.city" className="hover:text-white transition-colors">bnb.city</Link>
             <span className="text-white/30">·</span>
-            <Link href="https://bnb.london" className="hover:text-white transition-colors">bnb.london</Link>
-            <span className="text-white/30">·</span>
-            <Link href="https://green.camp" className="hover:text-white transition-colors">green.camp</Link>
+            <Link href="https://meteo.travel" className="hover:text-white transition-colors">meteo.travel</Link>
           </div>
           <p className="text-xs text-white/40">© {new Date().getFullYear()} viaggi.app</p>
         </div>
