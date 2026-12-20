@@ -20,7 +20,7 @@ const NAV_LINKS = [
   { href: '/blog', label: 'Blog' },
 ]
 
-const AUTH_ROUTES = ['/login', '/registrati', '/benvenuto']
+const AUTH_ROUTES = ['/login', '/registrati', '/benvenuto', '/accesso-password']
 const supabase = createClient()
 
 export default function Navbar() {
@@ -178,7 +178,7 @@ export default function Navbar() {
               </Link>
               <Link href="/registrati"
                 className="text-sm font-medium bg-[#722F37] text-white px-4 py-2 rounded-full hover:bg-[#5a1f25] transition-colors">
-                Registrati
+                Registra la tua cantina
               </Link>
             </div>
           )}
@@ -210,7 +210,7 @@ export default function Navbar() {
                 Accedi
               </Link>
               <Link href="/registrati" onClick={() => setMobileOpen(false)} className="flex-1 text-center py-2 text-sm font-medium bg-[#722F37] text-white rounded-lg">
-                Registrati
+                Registra la tua cantina
               </Link>
             </div>
           )}
@@ -233,3 +233,4 @@ export default function Navbar() {
     </header>
   )
 }
+

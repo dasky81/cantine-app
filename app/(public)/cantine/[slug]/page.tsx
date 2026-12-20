@@ -72,9 +72,9 @@ export default async function CantinePage({ params }: { params: Promise<{ slug: 
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           <div className="absolute bottom-6 left-6 right-6">
             <div className="flex flex-wrap gap-2 mb-2">
-              {c.verified && (
+              {(c.verified || !c.owner_id) && (
                 <span className="bg-[#C9A84C] text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1">
-                  <CheckCircle className="w-3 h-3" /> Verificata
+                  <CheckCircle className="w-3 h-3" /> {c.owner_id ? 'Gestione verificata' : 'Scheda editoriale'}
                 </span>
               )}
               {c.denominazioni?.map(d => (
@@ -293,3 +293,4 @@ export default async function CantinePage({ params }: { params: Promise<{ slug: 
     </>
   )
 }
+

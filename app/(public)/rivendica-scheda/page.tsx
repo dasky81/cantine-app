@@ -5,12 +5,14 @@ export const dynamic = 'force-dynamic'
 import { useState, useEffect, Suspense } from 'react'
 import { Wine, CheckCircle } from 'lucide-react'
 import { createClient } from '@/lib/supabase'
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import type { Cantina } from '@/lib/supabase'
 
 const supabase = createClient()
 
 function RivendicaContent() {
+  const [signedIn, setSignedIn] = useState<boolean | null>(null)
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [telefono, setTelefono] = useState('')
@@ -23,6 +25,7 @@ function RivendicaContent() {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    supabase.auth.getUser().then(({data:{user}}) => { setSignedIn(Boolean(user)); if(user?.email)setEmail(user.email) }).catch(() => setSignedIn(false))
     supabase.from('cantine').select('id, nome, regione').order('nome')
       .then(({ data }) => { if (data) setCantine(data as Cantina[]) })
   }, [])
@@ -43,11 +46,13 @@ function RivendicaContent() {
     setLoading(false)
   }
 
+  if (signedIn === null) return <p role="status">Controllo accesso…</p>
+  if (!signedIn) return <div className="space-y-4"><p>Conferma prima la tua email. Tornerai qui per richiedere la gestione della scheda.</p><Link className="block text-center bg-[#722F37] text-white rounded-xl p-3" href={'/registrati?next='+encodeURIComponent('/rivendica-scheda'+(cantinaId?'?cantina='+cantinaId:''))}>Continua con email</Link></div>
   if (success) return (
     <div className="text-center py-12">
       <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
       <h2 className="text-2xl font-bold text-gray-800 mb-2">Richiesta inviata!</h2>
-      <p className="text-gray-600">Ti contatteremo entro 48 ore per verificare la tua identità.</p>
+      <p className="text-gray-600">Il team verificherà la richiesta. La scheda non ti è ancora stata assegnata.</p>
     </div>
   )
 
@@ -106,3 +111,4 @@ export default function RivendicaSchedaPage() {
     </div>
   )
 }
+

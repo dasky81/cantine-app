@@ -2,15 +2,13 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextRequest, NextResponse } from 'next/server'
 import { supabasePublishableKey, supabaseUrl } from '@/lib/supabase-config'
+import { authNext } from '@/lib/auth-next'
 import type { Database } from '@/lib/database.types'
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
   const code = searchParams.get('code')
-  const requestedNext = searchParams.get('next') ?? '/benvenuto'
-  const next = requestedNext.startsWith('/') && !requestedNext.startsWith('//')
-    ? requestedNext
-    : '/benvenuto'
+  const next = authNext(searchParams.get('next'), '/profilo')
 
   if (code) {
     const cookieStore = await cookies()
@@ -34,5 +32,6 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  return NextResponse.redirect(new URL('/login?error=oauth', request.url))
+  return NextResponse.redirect(new URL('/login?error=link', request.url))
 }
+
