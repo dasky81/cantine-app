@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
+import SiteLegalFooter from '@/components/SiteLegalFooter'
 import Navbar from '@/components/Navbar'
 import PageTracker from '@/components/PageTracker'
 
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <PageTracker />
         {children}
+        <SiteLegalFooter />
       </body>
     </html>
   )

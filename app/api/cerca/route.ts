@@ -35,15 +35,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
-    // Log search fire-and-forget (no RLS policy needed for anon yet)
-    supabase
-      .from('ricerche_log')
-      .insert({ query, risultati_ids: (cantine ?? []).map((c) => c.id) })
-      .then(() => {})
-
     return NextResponse.json({ cantine: cantine ?? [], filtri })
   } catch (err) {
     console.error('[POST /api/cerca]', err)
     return NextResponse.json({ error: 'Errore interno del server' }, { status: 500 })
   }
 }
+

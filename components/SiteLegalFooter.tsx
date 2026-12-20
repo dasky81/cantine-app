@@ -1,0 +1,3 @@
+import Link from 'next/link'
+import CookiePreferences from './CookiePreferences'
+export default function SiteLegalFooter(){return <footer className="border-t bg-white text-gray-700 px-4 py-6 text-sm"><div className="max-w-6xl mx-auto space-y-2"><p className="font-semibold">SHG S.r.l. · Sarrecchia Holding Group</p><p>P. IVA / C.F. 18804891002 · Via della Croce 11, 00040 Ardea (RM) · <a className="underline" href="mailto:shg@legalmail.it">shg@legalmail.it</a></p><nav aria-label="Informative" className="flex flex-wrap gap-5"><Link className="underline" href="/privacy">Privacy</Link><Link className="underline" href="/cookie">Cookie</Link><CookiePreferences/></nav></div></footer>}

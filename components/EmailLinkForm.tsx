@@ -47,6 +47,7 @@ export default function EmailLinkForm({ register = true }: { register?: boolean 
         <input type="email" autoComplete="email" inputMode="email" maxLength={254} required value={email} onChange={event => { setEmail(event.target.value); setSentTo('') }} placeholder="nome@cantina.it" className="mt-2 block w-full rounded-xl border border-gray-300 p-3 text-base" />
       </label>
       <p className="text-sm text-gray-600">Usiamo l’email per l’accesso e la gestione delle tue richieste. Nessuna iscrizione automatica a newsletter. La conferma dell’email non assegna la gestione di una cantina: ogni richiesta viene verificata.</p>
+      <p className="text-sm"><Link href="/privacy" className="underline">Informativa privacy SHG S.r.l.</Link> · <Link href="/cookie" className="underline">Cookie</Link></p>
       <button disabled={busy || cooldown > 0} className="w-full rounded-xl bg-[#722F37] text-white font-semibold p-3 disabled:opacity-60">{busy ? 'Invio in corso…' : cooldown ? `Puoi richiedere un altro link tra ${cooldown}s` : 'Continua con email'}</button>
     </form>
     {sentTo && <p role="status" className="mt-4 text-base text-gray-800">Richiesta ricevuta per <strong>{sentTo}</strong>. Controlla la posta, anche Spam e Promozioni. Apri il link nello stesso browser per completare l’accesso.</p>}

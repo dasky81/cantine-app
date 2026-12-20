@@ -1,0 +1,10 @@
+'use client'
+import {useEffect,useState} from 'react'
+import Link from 'next/link'
+import {CONSENT_EVENT,CONSENT_KEY,readConsent,denyAnalyticsInMemory} from '@/lib/cookie-consent'
+export default function CookiePreferences(){
+ const [open,setOpen]=useState(false),[analytics,setAnalytics]=useState(false),[error,setError]=useState('')
+ useEffect(()=>{const c=readConsent();setOpen(!c);setAnalytics(c?.analytics===true)},[])
+ function save(allowed:boolean){try{localStorage.setItem(CONSENT_KEY,JSON.stringify({version:1,analytics:allowed,at:Date.now()}));window.dispatchEvent(new Event(CONSENT_EVENT));setAnalytics(allowed);setOpen(false);setError('')}catch{denyAnalyticsInMemory();window.dispatchEvent(new Event(CONSENT_EVENT));setError('Scelta non salvata. Le statistiche restano disattivate.')}}
+ return <><button type="button" className="underline" onClick={()=>setOpen(true)}>Preferenze cookie</button>{open&&<section aria-label="Preferenze cookie" className="fixed bottom-0 inset-x-0 z-[100] bg-white text-gray-900 border-t border-gray-300 p-5 shadow-xl"><div className="max-w-5xl mx-auto space-y-3"><h2 className="font-bold text-xl">La tua privacy, la tua scelta</h2><p className="text-base">SHG S.r.l. usa strumenti necessari per accesso e sicurezza. Le statistiche facoltative partono solo con il consenso. Puoi usare il sito anche rifiutandole. <Link className="underline" href="/privacy">Privacy</Link> · <Link className="underline" href="/cookie">Cookie</Link></p><label className="flex items-center gap-2 text-base"><input type="checkbox" checked={analytics} onChange={e=>setAnalytics(e.target.checked)}/>Consento le statistiche facoltative</label><div className="flex flex-wrap gap-3">{[['Solo necessari',false],['Salva preferenze',analytics],['Accetta statistiche',true]].map(([label,value])=><button type="button" key={String(label)} onClick={()=>save(Boolean(value))} className="border border-gray-700 rounded-lg px-4 py-2 text-base">{label}</button>)}</div>{error&&<p role="alert">{error}</p>}</div></section>}</>
+}
