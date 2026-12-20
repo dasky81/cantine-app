@@ -44,9 +44,9 @@ export default function CantineCard({ cantina }: { cantina: Cantina }) {
     >
       <div className="relative h-48">
         <CantinaCover src={cantina.foto_principale} nome={cantina.nome} />
-        {cantina.verified && (
+        {(cantina.verified || !cantina.owner_id) && (
           <span className="absolute top-3 right-3 bg-[#C9A84C] text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow">
-            Verificata
+            {cantina.owner_id ? 'Gestione verificata' : 'Scheda editoriale'}
           </span>
         )}
       </div>
@@ -106,3 +106,4 @@ export default function CantineCard({ cantina }: { cantina: Cantina }) {
     </Link>
   )
 }
+

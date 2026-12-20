@@ -4,13 +4,13 @@ import { CheckCircle, TrendingUp, Users, Star, Globe, BarChart3 } from 'lucide-r
 
 export const metadata: Metadata = {
   title: 'Per i gestori di cantina — cantine.app',
-  description: 'Sei il titolare di una cantina? Rivendica la tua scheda su cantine.app e raggiungi migliaia di appassionati di vino.',
+  description: 'Sei il titolare di una cantina? Rivendica la tua scheda su cantine.app e partecipa gratuitamente al prelancio.',
 }
 
 const VANTAGGI = [
   { Icon: Globe, titolo: 'Visibilità online', desc: 'La tua cantina appare nelle ricerche Google e nell\'AI search di cantine.app, raggiungendo appassionati di vino in tutta Italia e nel mondo.' },
   { Icon: Users, titolo: 'Nuovi visitatori', desc: 'Connettiti con enoturisti e appassionati che cercano esperienze di degustazione autentiche nella tua zona.' },
-  { Icon: TrendingUp, titolo: 'SEO gratuito', desc: 'La scheda ottimizzata per i motori di ricerca ti garantisce traffico organico continuativo senza spese pubblicitarie.' },
+  { Icon: TrendingUp, titolo: 'SEO gratuito', desc: 'La scheda ottimizzata per i motori di ricerca aiuta a presentare la cantina sui motori di ricerca senza spese pubblicitarie.' },
   { Icon: Star, titolo: 'Scheda verificata', desc: 'Il badge "Verificata" aumenta la fiducia degli utenti e migliora il posizionamento nella nostra directory.' },
   { Icon: BarChart3, titolo: 'Statistiche visite', desc: 'Monitora quante persone visitano la tua scheda e da dove arrivano. Dati reali per decisioni migliori.' },
   { Icon: CheckCircle, titolo: 'Controllo totale', desc: 'Aggiorna foto, orari, prezzi e descrizioni in qualsiasi momento. La tua scheda rispecchia sempre la realtà.' },
@@ -22,17 +22,17 @@ export default function PerGestoriPage() {
       {/* Hero */}
       <section className="bg-[#722F37] text-white py-24 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#C9A84C] text-sm font-semibold uppercase tracking-widest mb-4">Per i titolari di cantina</p>
+          <p className="text-[#C9A84C] text-sm font-semibold uppercase tracking-widest mb-4">Preapertura · Per i titolari di cantina</p>
           <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
             La tua cantina merita<br />di essere scoperta
           </h1>
           <p className="text-xl text-white/75 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Unisciti a cantine.app e raggiungi migliaia di appassionati di vino che ogni giorno cercano esperienze autentiche in tutta Italia.
+            La preapertura è dedicata ai produttori di tutta Italia: crea il tuo account con un link email e richiedi la gestione della tua scheda.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/rivendica-scheda"
+            <Link href="/registrati"
               className="bg-[#C9A84C] text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-[#b8943d] transition-colors inline-block">
-              Rivendica la tua scheda — Gratis
+              Registrati gratis con email
             </Link>
             <Link href="/cantine"
               className="border-2 border-white/30 text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-white/10 transition-colors inline-block">
@@ -69,8 +69,8 @@ export default function PerGestoriPage() {
           <h2 className="text-3xl font-bold text-gray-900 text-center mb-14">Come funziona</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { num: '01', titolo: 'Cerca la tua cantina', desc: 'La tua cantina è già nella nostra directory. Clicca su "Rivendica la scheda" e invia i tuoi dati di contatto.' },
-              { num: '02', titolo: 'Verifichiamo la richiesta', desc: 'Il nostro team verifica la tua identità come titolare o responsabile entro 48 ore lavorative.' },
+              { num: '01', titolo: 'Cerca la tua cantina', desc: 'Se la tua cantina è nella directory, puoi richiederne la gestione. Clicca su "Rivendica la scheda" e invia i tuoi dati di contatto.' },
+              { num: '02', titolo: 'Verifichiamo la richiesta', desc: 'Il nostro team verifica la tua identità come titolare o responsabile prima di assegnare la scheda.' },
               { num: '03', titolo: 'Gestisci la tua scheda', desc: 'Una volta approvato, puoi aggiornare foto, informazioni, orari e tutto il resto in autonomia.' },
             ].map(({ num, titolo, desc }) => (
               <div key={num} className="text-center">
@@ -90,12 +90,13 @@ export default function PerGestoriPage() {
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Inizia oggi, è completamente gratuito</h2>
           <p className="text-gray-500 mb-8">Nessun abbonamento, nessuna commissione. Cantine.app è gratuito per le cantine nella fase di lancio.</p>
-          <Link href="/rivendica-scheda"
+          <Link href="/registrati"
             className="bg-[#722F37] text-white px-10 py-4 rounded-full text-base font-semibold hover:bg-[#5a1f25] transition-colors inline-block">
-            Rivendica la tua scheda ora →
+            Partecipa al prelancio
           </Link>
         </div>
       </section>
     </main>
   )
 }
+

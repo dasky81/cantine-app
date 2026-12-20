@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
   title: "cantine.app — Il motore di ricerca delle cantine italiane",
-  description: "Scopri le migliori cantine d'Italia. Cerca per regione, vino, certificazione biologica e prenota degustazioni.",
+  description: "Scopri le migliori cantine d'Italia. Cerca per regione, vino, certificazione biologica e scopri le degustazioni.",
   icons: { icon: '/icon.svg' },
   openGraph: {
     siteName: 'cantine.app',
@@ -28,3 +28,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   )
 }
+
