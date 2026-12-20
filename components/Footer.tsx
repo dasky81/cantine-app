@@ -18,7 +18,7 @@ export default function Footer() {
             <span className="text-white/30">·</span>
             <Link href="https://meteo.travel" className="hover:text-white transition-colors">meteo.travel</Link>
           </div>
-          <p className="text-xs text-white/40">© {new Date().getFullYear()} viaggi.app</p>
+          <p className="text-xs text-white/40">© {new Date().getFullYear()} SHG S.r.l.</p>
         </div>
       </div>
     </footer>
