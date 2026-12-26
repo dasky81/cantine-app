@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { User, Heart, Wine, Building2, Pencil, X, Check } from 'lucide-react'
 import { createClient } from '@/lib/supabase'
 import CantineCard from '@/components/CantineCard'
+import PasskeySettings from '@/components/PasskeySettings'
 import type { Cantina } from '@/lib/supabase'
 import { format } from 'date-fns'
 import { it } from 'date-fns/locale'
@@ -174,6 +175,8 @@ export default function ProfiloPage() {
             </div>
           )}
         </div>
+
+        <PasskeySettings />
 
         {/* Preferiti */}
         <section id="preferiti">

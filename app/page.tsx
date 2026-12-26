@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 import { createServerClient } from '@/lib/supabase-server'
+import AuthErrorRecovery from '@/components/AuthErrorRecovery'
 import PrelaunchInvite from '@/components/PrelaunchInvite'
 import HeroSlideshow from '@/components/HeroSlideshow'
 import HomepageClient from '@/components/HomepageClient'
@@ -20,7 +22,10 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ error?: string; error_code?: string }> }) {
+  const { error, error_code } = await searchParams
+  if (error === 'access_denied' || error === 'server_error' || error_code === 'otp_expired') redirect('/login?error=link')
+
   let initialCantine: Cantina[] = []
 
   try {
@@ -38,6 +43,7 @@ export default async function HomePage() {
 
   return (
     <main className="flex flex-col min-h-screen">
+      <AuthErrorRecovery />
       {/* 1. Hero con slideshow */}
       <PrelaunchInvite />
       <HeroSlideshow />
