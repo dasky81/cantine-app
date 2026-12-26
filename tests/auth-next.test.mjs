@@ -11,3 +11,13 @@ test('only supported local return routes survive the email callback',()=>{
   const claim='/rivendica-scheda?cantina=00000000-0000-4000-8000-000000000001'
   assert.equal(authNext(claim+'&next=ignored'),claim)
 })
+
+import { authSuccessPath, authFailurePath } from '../lib/auth-next.ts'
+test('enrolment is optional and preserves only safe claim targets', () => {
+  const claim='/rivendica-scheda?cantina=00000000-0000-4000-8000-000000000001'
+  assert.equal(authSuccessPath(claim), '/configura-passkey?next='+encodeURIComponent(claim))
+  assert.equal(authSuccessPath('/profilo'), '/profilo')
+  assert.equal(authSuccessPath('//evil.invalid'), '/profilo')
+  assert.equal(authFailurePath(claim), '/login?error=link&next='+encodeURIComponent(claim))
+  assert.equal(authFailurePath('//evil.invalid'), '/login?error=link&next=%2Fprofilo')
+})

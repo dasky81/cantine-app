@@ -40,6 +40,8 @@ export interface Cantina {
 }
 
 export function createClient() {
-  browserClient ??= createBrowserClient<Database>(supabaseUrl, supabasePublishableKey)
+  browserClient ??= createBrowserClient<Database>(supabaseUrl, supabasePublishableKey, {
+    auth: { experimental: { passkey: true } },
+  })
   return browserClient
 }
