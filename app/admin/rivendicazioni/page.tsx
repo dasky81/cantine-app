@@ -6,12 +6,13 @@ import { it } from 'date-fns/locale'
 
 async function approva(formData: FormData) {
   'use server'
-  const id = formData.get('id') as string
-  const cantina_id = formData.get('cantina_id') as string
-  const user_id = formData.get('user_id') as string
+  const id = formData.get('id')
+  if (typeof id !== 'string') return
+
   const supabase = await createServerClient()
-  await supabase.from('rivendicazioni').update({ status: 'approved' }).eq('id', id)
-  await supabase.from('cantine').update({ owner_id: user_id, verified: true }).eq('id', cantina_id)
+  const { error } = await supabase.rpc('approve_winery_claim', { claim_id: id })
+  if (error) throw new Error('Impossibile approvare la richiesta di gestione.')
+
   revalidatePath('/admin/rivendicazioni')
 }
 
@@ -19,7 +20,9 @@ async function rifiuta(formData: FormData) {
   'use server'
   const id = formData.get('id') as string
   const supabase = await createServerClient()
-  await supabase.from('rivendicazioni').update({ status: 'rejected' }).eq('id', id)
+  const { error } = await supabase.from('rivendicazioni').update({ status: 'rejected' }).eq('id', id).eq('status', 'pending')
+  if (error) throw new Error('Impossibile rifiutare la richiesta di gestione.')
+
   revalidatePath('/admin/rivendicazioni')
 }
 
@@ -76,8 +79,6 @@ export default async function RivendicazioniPage() {
                     <div className="flex gap-2 shrink-0">
                       <form action={approva}>
                         <input type="hidden" name="id" value={r.id} />
-                        <input type="hidden" name="cantina_id" value={r.cantina_id} />
-                        <input type="hidden" name="user_id" value={r.user_id} />
                         <button type="submit"
                           className="flex items-center gap-1.5 text-xs bg-green-600 text-white px-3 py-2 rounded-lg hover:bg-green-700 transition-colors">
                           <CheckCircle className="w-3.5 h-3.5" /> Approva
