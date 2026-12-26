@@ -366,7 +366,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      approve_winery_claim: {
+        Args: { claim_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
